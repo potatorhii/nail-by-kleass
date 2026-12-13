@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nail by Kleas | Nail Appointments</title>
+<meta name="claude:search" content="A pink, girly nail salon website called Nail by Kleas where visitors can book nail appointments. Pick a service and time slot and submit a booking. Soft pink design, similar to a salon booking page.">
+<style>
+  :root {
+    --pink: #e875a5;
+    --pink-dark: #bd4e7c;
+    --pink-soft: #fff0f6;
+    --pink-pale: #fff8fb;
+    --rose: #f6c4d8;
+    --ink: #49313d;
+    --muted: #907987;
+    --white: #fff;
+    --shadow: 0 18px 55px rgba(177, 89, 128, .13);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+      radial-gradient(circle at 10% 5%, rgba(255, 210, 228, .8), transparent 27%),
+      radial-gradient(circle at 95% 90%, rgba(255, 220, 235, .75), transparent 25%),
+      var(--pink-pale);
+  }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  .topbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 22px max(5vw, 22px); border-bottom:1px solid #f7dce7;
+    background:rgba(255,255,255,.72); backdrop-filter: blur(10px);
+  }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:800; font-size:1.15rem; letter-spacing:-.4px; }
+  .brand-mark { display:grid; place-items:center; width:39px;height:39px;border-radius:14px;background:var(--pink-soft);font-size:21px; }
+  .top-note { color:var(--muted); font-size:.9rem; }
+  main { width:min(1050px, 92vw); margin:42px auto 60px; }
+  .hero { text-align:center; margin-bottom:27px; }
+  .eyebrow { color:var(--pink-dark); font-size:.76rem; text-transform:uppercase; letter-spacing:2.2px; font-weight:800; }
+  h1 { font-family: Georgia, serif; font-size:clamp(2.1rem,5vw,3.3rem); line-height:1.1; margin:12px 0 10px; font-weight:500; }
+  h1 em { color:var(--pink-dark); font-weight:500; }
+  .hero p { color:var(--muted); margin:0; }
+  .steps {
+    display:grid; grid-template-columns:repeat(6,1fr); gap:7px;
+    margin:30px 0 22px;
+  }
+  .step { text-align:center; color:#b49ba8; font-size:.75rem; font-weight:700; }
+  .step-circle {
+    width:36px;height:36px;border:1px solid #f0d2df;background:#fff;
+    border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;font-size:.85rem;
+  }
+  .step.active { color:var(--pink-dark); }
+  .step.active .step-circle { background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 5px 14px #e875a544; }
+  .step.done .step-circle { background:#fbe1ec;color:var(--pink-dark);border-color:#f4bdd2; }
+  .panel {
+    background:rgba(255,255,255,.93); border:1px solid #f4dce6;
+    border-radius:25px; box-shadow:var(--shadow); overflow:hidden;
+    display:grid; grid-template-columns: .8fr 1.2fr; min-height:475px;
+  }
+  .side {
+    padding:36px 30px; background:linear-gradient(150deg,#ffeaf2,#fff4f8 60%,#fce1ec);
+    position:relative; overflow:hidden;
+  }
+  .side:after { content:"✿"; position:absolute; font-size:175px; color:#efb2cb55; right:-16px; bottom:-42px; transform:rotate(-15deg); }
+  .side h2 { font-family:Georgia,serif;font-size:2rem;font-weight:500;line-height:1.15;margin:12px 0; }
+  .side p { color:#896b7b;line-height:1.65;font-size:.94rem; }
+  .mini-card { background:#ffffffb8;border:1px solid #f5d3e1;border-radius:16px;padding:16px;margin-top:28px;position:relative;z-index:1; }
+  .mini-label { font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800; }
+  .mini-value { font-weight:750;margin-top:7px; }
+  .content { padding:35px clamp(22px,4vw,48px); }
+  .content h3 { margin:0 0 7px;font-size:1.45rem;letter-spacing:-.5px; }
+  .sub { color:var(--muted);font-size:.91rem;margin:0 0 25px;line-height:1.5; }
+  .view { display:none; }
+  .view.active { display:block; animation:fade .22s ease; }
+  @keyframes fade { from{opacity:.45;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+  .service-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+  .service {
+    text-align:left;border:1.5px solid #f0dce5;background:#fff;border-radius:15px;padding:15px;
+    transition:.18s;min-height:115px;color:var(--ink);
+  }
+  .service:hover,.service.selected { border-color:var(--pink);background:#fff5f9;box-shadow:0 5px 16px #d66c9918; }
+  .service .emoji { font-size:1.5rem;display:block;margin-bottom:8px; }
+  .service strong { display:block;font-size:.92rem; }
+  .service small { display:block;color:var(--muted);margin-top:5px; }
+  .price { color:var(--pink-dark);font-weight:800;margin-top:8px; }
+  .field { margin-bottom:16px; }
+  label { display:block;font-size:.83rem;font-weight:750;margin-bottom:7px; }
+  input,select,textarea {
+    width:100%;padding:12px 13px;border:1px solid #ead5df;border-radius:11px;
+    background:#fff;color:var(--ink);outline:none;
+  }
+  input:focus,select:focus,textarea:focus { border-color:var(--pink);box-shadow:0 0 0 3px #e875a51c; }
+  .two-col { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+  .slots { display:grid;grid-template-columns:repeat(3,1fr);gap:9px; }
+  .slot { border:1px solid #edd7e1;background:#fff;border-radius:10px;padding:11px 5px;color:var(--ink);font-size:.85rem; }
+  .slot.selected { background:var(--pink-soft);border-color:var(--pink);color:var(--pink-dark);font-weight:800; }
+  .summary { background:#fff6fa;border:1px solid #f5dce6;border-radius:14px;padding:16px;margin:18px 0; }
+  .summary-row { display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.9rem; }
+  .summary-row span:first-child { color:var(--muted); }
+  .summary-row.total { border-top:1px solid #efd5e0;margin-top:5px;padding-top:13px;font-weight:800;font-size:1rem; }
+  .actions { display:flex;gap:10px;margin-top:25px; }
+  .btn { border:0;border-radius:12px;padding:13px 18px;font-weight:800;transition:.18s; }
+  .btn-primary { background:var(--pink);color:#fff;flex:1;box-shadow:0 7px 16px #e875a533; }
+  .btn-primary:hover { background:var(--pink-dark);transform:translateY(-1px); }
+  .btn-ghost { background:#fff2f7;color:var(--pink-dark);border:1px solid #f2d4e1; }
+  .btn-ghost:hover { background:#ffe6f0; }
+  .notice { font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:15px; }
+  .success { text-align:center;padding:7px 0; }
+  .success-icon { width:75px;height:75px;border-radius:50%;display:grid;place-items:center;background:#ffe6f0;color:var(--pink-dark);font-size:2rem;margin:0 auto 18px; }
+  .success h3 { font-family:Georgia,serif;font-size:2rem;font-weight:500; }
+  .ticket { text-align:left;background:#fff7fa;border:1px dashed #e8a5bf;border-radius:16px;padding:17px;margin:22px 0; }
+  .ticket-head { display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f1d9e3;padding-bottom:12px;margin-bottom:8px; }
+  .ticket-id { color:var(--pink-dark);font-weight:800; }
+  .footer { text-align:center;color:#aa8e9c;font-size:.78rem;margin-top:23px; }
+  @media(max-width:760px) {
+    main { margin-top:28px; }
+    .panel { grid-template-columns:1fr; }
+    .side { padding:25px; }
+    .side h2 { font-size:1.65rem; }
+    .side p { max-width:490px; }
+    .mini-card { margin-top:15px; }
+    .steps { gap:2px; }
+    .step { font-size:.63rem; }
+    .step-circle { width:30px;height:30px; }
+    .content { padding:27px 22px; }
+  }
+  @media(max-width:420px) {
+    .service-grid { grid-template-columns:1fr; }
+    .two-col { grid-template-columns:1fr;gap:0; }
+    .top-note { display:none; }
+    .steps { margin-top:23px; }
+    .step { font-size:.56rem; }
+  }
+
+  #gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(255,240,246,.97);padding:20px}
+  .gbox{background:#fff;border:1px solid #f4dce6;border-radius:22px;box-shadow:var(--shadow);padding:30px;width:min(390px,100%);text-align:center}
+  .gbox h2{font-family:Georgia,serif;font-weight:500;font-size:1.8rem;margin:8px 0}
+  .rolebar{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+  .rolebar .btn{padding:7px 12px}
+  #admin{display:none;width:min(1050px,92vw);margin:42px auto 60px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .stat{background:#fff;border:1px solid #f4dce6;border-radius:16px;padding:16px}
+  .stat b{display:block;font-size:1.5rem;color:var(--pink-dark)}
+  .tw{overflow-x:auto;background:#fff;border:1px solid #f4dce6;border-radius:18px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #f6e4ec;vertical-align:top}
+  th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+  .tag{display:inline-block;padding:3px 10px;border-radius:99px;background:#fff0f6;color:var(--pink-dark);font-weight:800;font-size:.75rem}
+  .mini{border:1px solid #f2d4e1;background:#fff2f7;color:var(--pink-dark);border-radius:8px;padding:5px 9px;font-weight:700;font-size:.78rem;margin:2px 3px 2px 0}
+  @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">♡</div><span>Nail  by Kleas</span></div>
+  <div class="top-note">A little time for yourself ✨</div>
+  <div class="rolebar"><span id="roleLbl"></span><button class="btn btn-ghost" onclick="logout()">Switch role</button></div>
+</header>
+
+<main id="cust">
+  <section class="hero">
+    <div class="eyebrow">Your self-care moment</div>
+    <h1>Pretty nails, <em>pretty plans.</em></h1>
+    <p>Book your next nail appointment in just a few simple steps.</p>
+  </section>
+
+  <nav class="steps" aria-label="Appointment steps">
+    <div class="step active" data-step="0"><div class="step-circle">1</div>Home</div>
+    <div class="step" data-step="1"><div class="step-circle">2</div>Services</div>
+    <div class="step" data-step="2"><div class="step-circle">3</div>Schedule</div>
+    <div class="step" data-step="3"><div class="step-circle">4</div>Appointment Details</div>
+    <div class="step" data-step="4"><div class="step-circle">5</div>Confirmation</div>
+    <div class="step" data-step="5"><div class="step-circle">6</div>Booking Details</div>
+  </nav>
+
+  <section class="panel">
+    <aside class="side">
+      <div class="eyebrow">Welcome to our studio</div>
+      <h2>Little details.<br>Lovely nails.</h2>
+      <p>Choose a service, find a time that works for you, and leave the rest to us. Your next favorite set is waiting.</p>
+      <div class="mini-card">
+        <div class="mini-label">Your booking summary</div>
+        <div class="mini-value" id="sideService">Choose your nail service</div>
+        <div style="color:#907987;font-size:.85rem;margin-top:6px" id="sideSchedule">Your preferred date and time will appear here.</div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <section class="view active" data-view="0">
+        <h3>Welcome, lovely!</h3>
+        <p class="sub">Ready for a little nail-care treat? Start your appointment below.</p>
+        <div style="font-size:4.4rem;text-align:center;margin:26px 0 16px">💅🏻</div>
+        <div class="summary">
+          <strong>Make time for yourself.</strong>
+          <p class="notice" style="margin-bottom:0">Browse our nail services, choose your preferred schedule, and send your appointment request online.</p>
+        </div>
+        <div class="actions"><button class="btn btn-primary" onclick="go(1)">Book an Appointment&nbsp; →</button></div>
+      </section>
+
+      <section class="view" data-view="1">
+        <h3>Choose your service</h3>
+        <p class="sub">Pick the nail treatment you would love today.</p>
+        <div class="service-grid">
+          <button class="service selected" data-name="Classic Manicure" data-price="250" onclick="chooseService(this)"><span class="emoji">🌸</span><strong>Classic Manicure</strong><small>Shape, clean & polish</small><div class="price">₱250</div></button>
+          <button class="service" data-name="Gel Polish" data-price="450" onclick="chooseService(this)"><span class="emoji">💗</span><strong>Gel Polish</strong><small>Glossy, long-lasting color</small><div class="price">₱450</div></button>
+          <button class="service" data-name="Soft Gel Extensions" data-price="850" onclick="chooseService(this)"><span class="emoji">🎀</span><strong>Soft Gel Extensions</strong><small>Extra length & style</small><div class="price">₱850</div></button>
+          <button class="service" data-name="Nail Art Add-on" data-price="150" onclick="chooseService(this)"><span class="emoji">✨</span><strong>Nail Art Add-on</strong><small>A little extra sparkle</small><div class="price">₱150</div></button>
+        </div>
+        <div class="actions"><button class="btn btn-ghost" onclick="go(0)">Back</button><button class="btn btn-primary" onclick="go(2)">Choose Schedule →</button></div>
+      </section>
+
+      <section class="view" data-view="2">
+        <h3>Find your perfect time</h3>
+        <p class="sub">Select a date and one available appointment time.</p>
+        <div class="field"><label for="date">Preferred date</label><input type="date" id="date"></div>
+        <div class="field"><label>Available time</label>
+          <div class="slots">
+            <button class="slot selected" onclick="chooseSlot(this)">10:00 AM</button>
+            <button class="slot" onclick="chooseSlot(this)">11:30 AM</button>
+            <button class="slot" onclick="chooseSlot(this)">1:00 PM</button>
+            <button class="slot" onclick="chooseSlot(this)">2:30 PM</button>
+            <button class="slot" onclick="chooseSlot(this)">4:00 PM</button>
+            <button class="slot" onclick="chooseSlot(this)">5:30 PM</button>
+          </div>
+        </div>
+        <div class="actions"><button class="btn btn-ghost" onclick="go(1)">Back</button><button class="btn btn-primary" onclick="saveSchedule()">Continue →</button></div>
+        <p class="notice">Demo design: time slots are examples and are not connected to a live salon calendar.</p>
+      </section>
+
+      <section class="view" data-view="3">
+        <h3>Tell us about yourself</h3>
+        <p class="sub">Add your contact details so we can prepare for your visit.</p>
+        <form id="infoForm">
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" required placeholder="e.g. Alex Santos"></div>
+          <div class="two-col">
+            <div class="field"><label for="phone">Phone number</label><input id="phone" required type="tel" placeholder="09XX XXX XXXX"></div>
+            <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com"></div>
+          </div>
+          <div class="field"><label for="notes">Nail design request (optional)</label><textarea id="notes" rows="3" placeholder="Favorite colors, nail art, or other requests..."></textarea></div>
+        </form>
+        <div class="actions"><button class="btn btn-ghost" onclick="go(2)">Back</button><button class="btn btn-primary" onclick="saveInfo()">Review Booking →</button></div>
+      </section>
+
+      <section class="view" data-view="4">
+        <h3>Review your appointment</h3>
+        <p class="sub">Check your details before confirming your booking request.</p>
+        <div class="summary">
+          <div class="summary-row"><span>Service</span><strong id="reviewService">Classic Manicure</strong></div>
+          <div class="summary-row"><span>Date</span><strong id="reviewDate">Not selected</strong></div>
+          <div class="summary-row"><span>Time</span><strong id="reviewTime">10:00 AM</strong></div>
+          <div class="summary-row"><span>Name</span><strong id="reviewName">—</strong></div>
+          <div class="summary-row"><span>Phone</span><strong id="reviewPhone">—</strong></div>
+          <div class="summary-row"><span>Email</span><strong id="reviewEmail">Not provided</strong></div>
+          <div class="summary-row total"><span>Estimated total</span><strong id="reviewPrice">₱250</strong></div>
+        </div>
+        <div class="actions"><button class="btn btn-ghost" onclick="go(3)">Edit Details</button><button class="btn btn-primary" onclick="confirmBooking()">Confirm Appointment ✓</button></div>
+      </section>
+
+      <section class="view" data-view="5">
+        <div class="success">
+          <div class="success-icon">✓</div>
+          <div class="eyebrow">Request submitted</div>
+          <h3>You're on our list!</h3>
+          <p class="sub">Your sample appointment result is ready. We can't wait to pamper you.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-head"><div><div class="mini-label">Appointment request</div><strong>Blush & Bloom Studio</strong></div><div class="ticket-id" id="bookingId">BB-000001</div></div>
+          <div class="summary-row"><span>Guest</span><strong id="resultName">—</strong></div>
+          <div class="summary-row"><span>Service</span><strong id="resultService">—</strong></div>
+          <div class="summary-row"><span>Date & time</span><strong id="resultWhen">—</strong></div>
+          <div class="summary-row total"><span>Estimated price</span><strong id="resultPrice">—</strong></div>
+        </div>
+        <div class="actions"><button class="btn btn-ghost" onclick="go(0)">Back to Home</button><button class="btn btn-primary" onclick="resetBooking()">Book Another Appointment ↻</button></div>
+      </section>
+    </div>
+  </section>
+  <div class="footer">Made with love & a little pink ✿ &nbsp;·&nbsp; Nail by Kleas Nail Appointment System</div>
+</main>
+<div id="gate"><div class="gbox"><div class="eyebrow">Welcome</div><h2>Nail by Kleas</h2><p class="sub">Choose how you want to continue.</p>
+<button class="btn btn-primary" style="width:100%" onclick="enter('customer')">Continue as Customer</button>
+<div style="margin:18px 0 10px;color:var(--muted);font-size:.8rem">or sign in as admin</div>
+<div class="field"><input id="apw" type="password" placeholder="Admin password" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+<button class="btn btn-ghost" style="width:100%" onclick="adminLogin()">Admin login</button>
+<p class="notice">Demo password: admin123</p><p id="gerr" class="notice" style="color:#c0392b"></p></div></div>
+<section id="admin"><div class="eyebrow">Salon admin</div><h1 style="font-size:2.2rem">Appointment <em>dashboard</em></h1>
+<div class="stats"><div class="stat">Requests<b id="stTotal">0</b></div><div class="stat">Pending<b id="stPending">0</b></div><div class="stat">Confirmed<b id="stConf">0</b></div><div class="stat">Est. revenue<b id="stRev">₱0</b></div></div>
+<div class="tw"><table><thead><tr><th>Guest</th><th>Service</th><th>When</th><th>Status</th><th>Actions</th></tr></thead><tbody id="abody"></tbody></table></div>
+<p class="notice">Demo only: bookings are saved in this browser, so the admin must use the same browser/device as the customer.</p></section>
+
+
+<script>
+  let current = 0;
+  let service = { name: "Classic Manicure", price: 250 };
+  let selectedTime = "10:00 AM";
+  let scheduleDate = "";
+  let guest = {};
+
+  const views = [...document.querySelectorAll(".view")];
+  const steps = [...document.querySelectorAll(".step")];
+  const dateInput = document.getElementById("date");
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  dateInput.min = localToday;
+  dateInput.value = localToday;
+
+  function go(index) {
+    current = index;
+    views.forEach((view, i) => view.classList.toggle("active", i === index));
+    steps.forEach((step, i) => {
+      step.classList.toggle("active", i === index);
+      step.classList.toggle("done", i < index);
+      step.querySelector(".step-circle").textContent = i < index ? "✓" : i + 1;
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (index === 1) updateSide();
+  }
+  function chooseService(button) {
+    document.querySelectorAll(".service").forEach(el => el.classList.remove("selected"));
+    button.classList.add("selected");
+    service = { name: button.dataset.name, price: Number(button.dataset.price) };
+    updateSide();
+  }
+  function chooseSlot(button) {
+    document.querySelectorAll(".slot").forEach(el => el.classList.remove("selected"));
+    button.classList.add("selected");
+    selectedTime = button.textContent.trim();
+  }
+  function formatDate(value) {
+    if (!value) return "Not selected";
+    return new Date(value + "T12:00:00").toLocaleDateString("en-PH", { year:"numeric", month:"long", day:"numeric" });
+  }
+  function saveSchedule() {
+    if (!dateInput.value) { alert("Please select your preferred date."); dateInput.focus(); return; }
+    if (dateInput.value < localToday) { alert("Please select today or a future date."); return; }
+    scheduleDate = dateInput.value;
+    updateSide();
+    go(3);
+  }
+  function saveInfo() {
+    const form = document.getElementById("infoForm");
+    if (!form.reportValidity()) return;
+    guest = {
+      name: document.getElementById("fullName").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      notes: document.getElementById("notes").value.trim()
+    };
+    document.getElementById("reviewService").textContent = service.name;
+    document.getElementById("reviewDate").textContent = formatDate(scheduleDate);
+    document.getElementById("reviewTime").textContent = selectedTime;
+    document.getElementById("reviewName").textContent = guest.name;
+    document.getElementById("reviewPhone").textContent = guest.phone;
+    document.getElementById("reviewEmail").textContent = guest.email || "Not provided";
+    document.getElementById("reviewPrice").textContent = money(service.price);
+    go(4);
+  }
+  function confirmBooking() {
+    document.getElementById("resultName").textContent = guest.name;
+    document.getElementById("resultService").textContent = service.name;
+    document.getElementById("resultWhen").textContent = formatDate(scheduleDate) + " · " + selectedTime;
+    document.getElementById("resultPrice").textContent = money(service.price);
+    document.getElementById("bookingId").textContent = "BB-" + String(Date.now()).slice(-6);
+    updateSide();
+    go(5);
+  }
+  function money(amount) {
+    return new Intl.NumberFormat("en-PH", { style:"currency", currency:"PHP", maximumFractionDigits:0 }).format(amount);
+  }
+  function updateSide() {
+    document.getElementById("sideService").textContent = service.name + " · " + money(service.price);
+    document.getElementById("sideSchedule").textContent = scheduleDate ? formatDate(scheduleDate) + " · " + selectedTime : "Your preferred date and time will appear here.";
+  }
+  function resetBooking() {
+    guest = {};
+    scheduleDate = "";
+    selectedTime = "10:00 AM";
+    service = { name:"Classic Manicure", price:250 };
+    document.getElementById("infoForm").reset();
+    document.querySelectorAll(".service").forEach((el, i) => el.classList.toggle("selected", i === 0));
+    document.querySelectorAll(".slot").forEach((el, i) => el.classList.toggle("selected", i === 0));
+    dateInput.value = localToday;
+    updateSide();
+    go(0);
+  }
+  updateSide();
+
+  const $=id=>document.getElementById(id);
+  const KEY='kleas_bookings';let bookings=[];
+  try{bookings=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(bookings))}catch(e){}};
+  function enter(r){$('gate').style.display='none';$('cust').style.display=r==='admin'?'none':'';$('admin').style.display=r==='admin'?'block':'none';$('roleLbl').textContent=r==='admin'?'Admin':'Customer';if(r==='admin')renderAdmin();else go(0)}
+  function adminLogin(){if($('apw').value==='admin123'){$('apw').value='';$('gerr').textContent='';enter('admin')}else $('gerr').textContent='Incorrect password.'}
+  function logout(){$('gate').style.display='grid';$('gerr').textContent=''}
+  const _cb=confirmBooking;
+  confirmBooking=function(){_cb();bookings.push({id:$('bookingId').textContent,name:guest.name,phone:guest.phone,notes:guest.notes,service:service.name,price:service.price,date:scheduleDate,time:selectedTime,status:'Pending'});persist()};
+  function setStatus(i,s){bookings[i].status=s;persist();renderAdmin()}
+  function delBooking(i){bookings.splice(i,1);persist();renderAdmin()}
+  function renderAdmin(){
+    const n=s=>bookings.filter(b=>b.status===s).length;
+    $('stTotal').textContent=bookings.length;$('stPending').textContent=n('Pending');$('stConf').textContent=n('Confirmed');
+    $('stRev').textContent=money(bookings.filter(b=>b.status!=='Cancelled').reduce((t,b)=>t+b.price,0));
+    const body=$('abody');body.textContent='';
+    if(!bookings.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No appointment requests yet.';tr.appendChild(td);body.appendChild(tr);return}
+    bookings.forEach((b,i)=>{const tr=document.createElement('tr');
+      const cell=t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td);return td};
+      cell(b.id+' · '+b.name+' · '+b.phone+(b.notes?' — '+b.notes:''));cell(b.service+' · '+money(b.price));cell(formatDate(b.date)+' · '+b.time);
+      const st=cell('');const tg=document.createElement('span');tg.className='tag';tg.textContent=b.status;st.appendChild(tg);
+      const ac=cell('');[['Confirm','Confirmed'],['Cancel','Cancelled']].forEach(([l,s])=>{const x=document.createElement('button');x.className='mini';x.textContent=l;x.onclick=()=>setStatus(i,s);ac.appendChild(x)});
+      const d=document.createElement('button');d.className='mini';d.textContent='Delete';d.onclick=()=>delBooking(i);ac.appendChild(d);
+      body.appendChild(tr)})}
+</script>
+</body>
+</html>
